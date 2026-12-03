@@ -70,11 +70,13 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
 
     strategy:
       matrix:
-        scheme: ["default", "rootless", "roothide", "bootstrap"]
+        scheme: [bootstrap]     # TrollStore (.tipa)
+# hoặc
+scheme: [rootless]      # jailbreak rootless (Dopamine, palera1n)
 
     steps:
       - name: Checkout repository
@@ -181,7 +183,7 @@ jobs:
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/release'
     needs: build
-    runs-on: macos-15
+    runs-on: macos-26
 
     steps:
       - name: Checkout repository
