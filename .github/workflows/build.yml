@@ -1,5 +1,4 @@
 name: Build TrollVNC
-
 on:
   push:
     branches: [release]
@@ -74,9 +73,7 @@ jobs:
 
     strategy:
       matrix:
-        scheme: [bootstrap]     # TrollStore (.tipa)
-# hoặc
-scheme: [rootless]      # jailbreak rootless (Dopamine, palera1n)
+        scheme: [rootless]
 
     steps:
       - name: Checkout repository
@@ -89,17 +86,17 @@ scheme: [rootless]      # jailbreak rootless (Dopamine, palera1n)
           # Install 7zip for compression
           brew install xcbeautify ldid-procursus p7zip make
 
-      - name: Checkout rootless/theos
+      - name: Checkout roothide/theos
         uses: actions/checkout@v4
         with:
-          repository: rootless/theos
-          path: theos-rootless
+          repository: roothide/theos
+          path: theos-roothide
           submodules: recursive
 
       - name: Install iOS SDKs
         run: |
-          export THEOS=$GITHUB_WORKSPACE/theos-rootless
-          cd theos-rootless
+          export THEOS=$GITHUB_WORKSPACE/theos-roothide
+          cd theos-roothide
           ./bin/install-sdk iPhoneOS16.5
           ./bin/install-sdk iPhoneOS14.5
         env:
